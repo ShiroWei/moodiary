@@ -137,6 +137,17 @@ Future<void> _generate(
 }
 
 Future<List<_Entry>> _rust(Uri rustDir) async {
+  final temp = await Directory.systemTemp.createTemp('moodiary-cargo-about-');
+  final manifest = File.fromUri(temp.uri.resolve('licenses.json'));
+  try {
+    return await _readRustLicenses(rustDir, manifest);
+  } finally {
+    if (await manifest.exists()) await manifest.delete();
+    await temp.delete();
+  }
+}
+
+Future<List<_Entry>> _readRustLicenses(Uri rustDir, File manifest) async {
   final ProcessResult proc;
   try {
     proc = await Process.run('cargo', [
@@ -144,6 +155,8 @@ Future<List<_Entry>> _rust(Uri rustDir) async {
       'generate',
       '--format',
       'json',
+      '--output-file',
+      manifest.path,
     ], workingDirectory: rustDir.toFilePath());
   } on ProcessException {
     throw StateError('cargo not found on PATH; install rustup.');
@@ -157,7 +170,8 @@ Future<List<_Entry>> _rust(Uri rustDir) async {
   }
 
   final licenses =
-      (jsonDecode(proc.stdout as String) as Map<String, dynamic>)['licenses']
+      (jsonDecode(await manifest.readAsString())
+              as Map<String, dynamic>)['licenses']
           as List;
   return [
     for (final l in licenses.cast<Map<String, dynamic>>())

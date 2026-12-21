@@ -71,6 +71,7 @@ impl RawDecoder for JpegRegion {
             None => turbo::decode_region(&self.bytes, denom, rect),
         }?;
         // DontNeed 只让页不再计入本进程 RSS，页缓存仍在，下次访问是软缺页
+        #[cfg(unix)]
         let _ = unsafe {
             self.bytes
                 .unchecked_advise(memmap2::UncheckedAdvice::DontNeed)
