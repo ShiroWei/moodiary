@@ -60,9 +60,13 @@
   </tr>
   <tr>
     <td>Windows</td>
-    <td>Coming soon</td>
+    <td>x64 preview in preparation</td>
   </tr>
 </table>
+
+### Windows preview
+
+ShiroWei ported this version to Windows with AI assistance, building on [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary). Local testing confirmed that an entry could be created, saved, and read after restarting the app. WebDAV sync on Windows is pending verification.
 
 ## 🤝 Contributors
 

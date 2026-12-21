@@ -60,9 +60,13 @@
   </tr>
   <tr>
     <td>Windows</td>
-    <td>即将推出</td>
+    <td>x64 预览版，发布准备中</td>
   </tr>
 </table>
+
+### Windows 预览版
+
+这个 Windows 版本基于 [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary) 由 ShiroWei 在 AI 辅助下完成移植。本机已实测新建日记、保存和重开后读回正文。Windows 上的 WebDAV 同步仍待验证。
 
 ## 🤝 贡献者
 
