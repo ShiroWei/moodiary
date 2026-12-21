@@ -67,6 +67,14 @@ build/
 *.log
 logs/
 **/logs/
+/tasks/
+/mobile/windows-build-vslang.logexport
+
+# Local dependency overrides and compiler probes
+/.local_deps/
+/pubspec_overrides.yaml
+/export_shim.obj
+/simple_highlight.obj
 
 # ============================================
 # Environment & Secrets (never commit)
