@@ -1,0 +1,24 @@
+diff --git a/pubspec.yaml b/pubspec.yaml
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -25,3 +25,3 @@
+ dependencies:
+-  code_assets: ">=1.2.1 <3.0.0"
++  code_assets: '>=1.2.1 <3.0.0'
+   ffi: ^2.1.0
+diff --git a/hook/build.dart b/hook/build.dart
+--- a/hook/build.dart
++++ b/hook/build.dart
+@@ -64,3 +64,6 @@
+       ],
+-      defines: {if (withJieba) 'USE_JIEBA': '1'},
++      defines: {
++        if (input.config.code.targetOS == OS.windows) 'SQLITE_ENABLE_LOAD_EXTENSION': '1',
++        if (withJieba) 'USE_JIEBA': '1',
++      },
+       // On Android libm is a separate shared object — unlike glibc, where the
+@@ -88,3 +91,4 @@
+         // build prints pages of deprecation notices from limonp.
+         if (input.config.code.targetOS == OS.windows) '/w' else '-w',
++        if (input.config.code.targetOS == OS.windows) '/utf-8',
+         // Turn an unresolved symbol into a link error instead of a dlopen

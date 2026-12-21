@@ -6,6 +6,16 @@
 
 <p align="center">简体中文 | <a href="README.md">English</a></p>
 
+## Windows x64 预览版
+
+我习惯在电脑上写日记，等上游桌面版的这段时间，就在 AI 辅助下给 [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary) 做了一个非官方 Windows 版，也分享给有同样需求的人。Windows 移植从 2026 年 12 月 17 日开始，主要增加了 Windows 启动工程，并修复了编译和运行中的兼容问题。
+
+1. 到 [Windows 预览版发布页](https://github.com/ShiroWei/moodiary/releases/tag/windows-preview-v0.1.0)下载 `Moodiary-Windows-x64.zip`。
+2. 把 ZIP 完整解压到一个文件夹。
+3. 在解压后的文件夹里双击 `moodiary_mobile.exe`。
+
+已在 Windows 11 x64 上试用。详见[构建说明](tool/windows-preview.md)和 [AGPL-3.0 许可证](LICENSE)。
+
 <p align="center"><a href="https://moodiary.net" target="_blank">文档</a>丨QQ 群：<a target="_blank" href="https://qm.qq.com/cgi-bin/qm/qr?k=xGr0TNp_X1z3XEn09_iE_iGSLolQwl6Y&jump_from=webapi&authKey=ZmSb2oEd94FSXxBXRBq53hgTjjvcfmgkQrduB3uL12XtRylPmRlO2OdFz6R25tIo">760014526</a>丨Telegram：<a target="_blank" href="https://t.me/openmoodiary">openmoodiary</a></p>
 
 <p align="center">
@@ -60,13 +70,9 @@
   </tr>
   <tr>
     <td>Windows</td>
-    <td>x64 预览版，发布准备中</td>
+    <td><a href="https://github.com/ShiroWei/moodiary/releases/tag/windows-preview-v0.1.0">非官方 x64 预览版</a></td>
   </tr>
 </table>
-
-### Windows 预览版
-
-这个 Windows 版本基于 [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary) 由 ShiroWei 在 AI 辅助下完成移植。本机已实测新建日记、保存和重开后读回正文。已实测从 Windows 首次上传一篇测试日记到新的 WebDAV 同步目录，并在手机上读回。
 
 ## 🤝 贡献者
 

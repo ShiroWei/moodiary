@@ -6,6 +6,16 @@
 
 <p align="center"><a href="README.zh.md">简体中文</a> | English</p>
 
+## Windows x64 preview
+
+I prefer writing diaries on my PC, so I made this unofficial Windows port of [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary) with AI assistance while the upstream desktop app was in development. Windows changes began on 2026-12-17 and include the desktop runner and fixes for building and running on Windows.
+
+1. Download `Moodiary-Windows-x64.zip` from the [Windows preview release](https://github.com/ShiroWei/moodiary/releases/tag/windows-preview-v0.1.0).
+2. Extract the whole ZIP into one folder.
+3. Double-click `moodiary_mobile.exe` in that folder.
+
+Tested on Windows 11 x64. See the [build instructions](tool/windows-preview.md) and [AGPL-3.0 license](LICENSE).
+
 <p align="center"><a href="https://moodiary.net" target="_blank">Docs</a> | QQ group: <a target="_blank" href="https://qm.qq.com/cgi-bin/qm/qr?k=xGr0TNp_X1z3XEn09_iE_iGSLolQwl6Y&jump_from=webapi&authKey=ZmSb2oEd94FSXxBXRBq53hgTjjvcfmgkQrduB3uL12XtRylPmRlO2OdFz6R25tIo">760014526</a> | Telegram: <a target="_blank" href="https://t.me/openmoodiary">openmoodiary</a></p>
 
 <p align="center">
@@ -60,13 +70,9 @@
   </tr>
   <tr>
     <td>Windows</td>
-    <td>x64 preview in preparation</td>
+    <td><a href="https://github.com/ShiroWei/moodiary/releases/tag/windows-preview-v0.1.0">Unofficial x64 preview</a></td>
   </tr>
 </table>
-
-### Windows preview
-
-ShiroWei ported this version to Windows with AI assistance, building on [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary). Local testing confirmed that an entry could be created, saved, and read after restarting the app. A test entry was uploaded from Windows to a new WebDAV sync directory and read on a phone.
 
 ## 🤝 Contributors
 

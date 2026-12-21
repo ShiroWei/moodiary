@@ -24,6 +24,17 @@ const _outPath = 'assets/licenses/third_party.json';
 typedef _Entry = ({List<String> packages, String text});
 
 void main(List<String> args) async {
+  if (args.length == 1 && args.single == '--generate-license-manifest') {
+    final packageRoot = Platform.script.resolve('../');
+    final repoRoot = packageRoot.resolve('../');
+    await _generate(
+      repoRoot,
+      [for (final dir in _rustDirs) repoRoot.resolve('$dir/')],
+      _externalLicenseManifests(repoRoot),
+      File.fromUri(packageRoot.resolve(_outPath)),
+    );
+    return;
+  }
   await build(args, (input, output) async {
     if (input.config.buildCodeAssets &&
         input.config.code.targetOS == OS.current) {
