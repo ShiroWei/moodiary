@@ -66,7 +66,7 @@
 
 ### Windows 预览版
 
-这个 Windows 版本基于 [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary) 由 ShiroWei 在 AI 辅助下完成移植。本机已实测新建日记、保存和重开后读回正文。Windows 上的 WebDAV 同步仍待验证。
+这个 Windows 版本基于 [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary) 由 ShiroWei 在 AI 辅助下完成移植。本机已实测新建日记、保存和重开后读回正文。已实测从 Windows 首次上传一篇测试日记到新的 WebDAV 同步目录，并在手机上读回。
 
 ## 🤝 贡献者
 

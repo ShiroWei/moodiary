@@ -66,7 +66,7 @@
 
 ### Windows preview
 
-ShiroWei ported this version to Windows with AI assistance, building on [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary). Local testing confirmed that an entry could be created, saved, and read after restarting the app. WebDAV sync on Windows is pending verification.
+ShiroWei ported this version to Windows with AI assistance, building on [ZhuJHua/Moodiary](https://github.com/ZhuJHua/moodiary). Local testing confirmed that an entry could be created, saved, and read after restarting the app. A test entry was uploaded from Windows to a new WebDAV sync directory and read on a phone.
 
 ## 🤝 Contributors
 
