@@ -6,7 +6,7 @@
 
 简体中文 · [English](README.md)
 
-[下载 Windows x64 预览版](https://github.com/ShiroWei/moodiary/releases/tag/windows-preview-v0.1.0) · [原项目](https://github.com/ZhuJHua/moodiary)
+[下载 Windows x64 预览版](https://github.com/ShiroWei/moodiary/releases/latest) · [原项目](https://github.com/ZhuJHua/moodiary)
 
 </div>
 
@@ -18,9 +18,9 @@
 
 ## 下载和使用
 
-1. 到[预览版发布页](https://github.com/ShiroWei/moodiary/releases/tag/windows-preview-v0.1.0)下载 `Moodiary-Windows-x64.zip`。
+1. 到[预览版发布页](https://github.com/ShiroWei/moodiary/releases/latest)下载 `Moodiary-Windows-x64.zip`。
 2. 把 ZIP 完整解压到一个文件夹。
-3. 双击文件夹里的 `moodiary_mobile.exe`。
+3. 双击文件夹里的 `Moodiary.exe`（第一版预览为 `moodiary_mobile.exe`）。
 
 已在 Windows 11 x64 上试用。
 

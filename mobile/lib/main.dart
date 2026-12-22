@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/scheduler.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -221,7 +223,11 @@ class _RouteToastHostState extends State<_RouteToastHost> {
   Widget build(BuildContext context) => MToastHost(
     navigatorKey: widget.router.routerDelegate.navigatorKey,
     obscured: _path == LockRoute.path,
-    bottomInset: _path == DiaryHomeRoute.path ? MGlassNavBar.barExtent : 0,
+    bottomInset:
+        _path == DiaryHomeRoute.path &&
+            defaultTargetPlatform != TargetPlatform.windows
+        ? MGlassNavBar.barExtent
+        : 0,
     child: widget.child,
   );
 }

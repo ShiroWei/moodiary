@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show internal;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, internal;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moodiary_components/moodiary_components.dart';
 import 'package:moodiary_data/moodiary_data.dart';
@@ -90,6 +91,32 @@ class DiaryTileFrame extends StatelessWidget {
 
   static const double _kMarkSize = 18.0;
 
+  void _showContextMenu(BuildContext context, Offset position) {
+    final strings = context.l10n;
+    MMenu.showAt<int>(
+      context,
+      position,
+      entries: [
+        MMenuEntry(
+          value: 0,
+          label: strings.diary.graphOpenDiary,
+          icon: LucideIcons.bookOpen,
+          onSelected: () {
+            if (context.mounted) onTap?.call();
+          },
+        ),
+        MMenuEntry(
+          value: 1,
+          label: strings.export.selectDiaries,
+          icon: LucideIcons.listChecks,
+          onSelected: () {
+            if (context.mounted) onLongPress?.call();
+          },
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
@@ -111,6 +138,13 @@ class DiaryTileFrame extends StatelessWidget {
           pressedColor: selected ? colors.accentSoftPressed : colors.fillHover,
           onTap: onTap,
           onLongPress: onLongPress,
+          onSecondaryTapAt:
+              defaultTargetPlatform == TargetPlatform.windows &&
+                  !selecting &&
+                  onTap != null &&
+                  onLongPress != null
+              ? (position) => _showContextMenu(context, position)
+              : null,
           child: MuiRadiusScope(
             radius: radius,
             child: Stack(

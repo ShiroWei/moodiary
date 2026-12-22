@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moodiary_content/moodiary_content.dart';
@@ -211,44 +213,52 @@ Future<void> _pumpHome(
 );
 
 void main() {
-  testWidgets('root shell switches tabs and opens the category panel', (
-    tester,
-  ) async {
-    KVStore.installForTesting(MemoryKVStorage());
-    addTearDown(KVStore.resetForTesting);
-    final diaries = _Diaries();
-    addTearDown(diaries.events.close);
-    await _pumpHome(
-      tester,
-      diaries: diaries,
-      sync: _Sync(),
-      backend: _Backend(),
-      ready: () async => false,
-      home: (_) => const MobileRootShell(),
-    );
-    await tester.pump();
-    Finder tab(IconData icon) => find.descendant(
-      of: find.byType(MGlassNavBar),
-      matching: find.byIcon(icon),
-    );
-    int? index() =>
-        tester.widget<MLazyIndexedStack>(find.byType(MLazyIndexedStack)).index;
-    await tester.tap(tab(LucideIcons.circleUser).first);
-    await tester.pumpAndSettle();
-    expect(index(), 2);
-    await tester.tap(tab(LucideIcons.bookText).first);
-    await tester.pumpAndSettle();
-    expect(index(), 0);
-    await tester.tap(find.byTooltip(l10n.diary.allCategories));
-    await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byType(MSidePanel),
-        matching: find.byType(CategoryDrawer),
-      ),
-      findsOneWidget,
-    );
-  });
+  testWidgets(
+    'root shell switches tabs and opens the category panel',
+    (tester) async {
+      KVStore.installForTesting(MemoryKVStorage());
+      addTearDown(KVStore.resetForTesting);
+      final diaries = _Diaries();
+      addTearDown(diaries.events.close);
+      await _pumpHome(
+        tester,
+        diaries: diaries,
+        sync: _Sync(),
+        backend: _Backend(),
+        ready: () async => false,
+        home: (_) => const MobileRootShell(),
+      );
+      await tester.pump();
+      final onWindows = defaultTargetPlatform == TargetPlatform.windows;
+      final navigation = find.byType(onWindows ? MNavRail : MGlassNavBar);
+      expect(navigation, findsOneWidget);
+      expect(find.byType(onWindows ? MGlassNavBar : MNavRail), findsNothing);
+      Finder tab(IconData icon) =>
+          find.descendant(of: navigation, matching: find.byIcon(icon));
+      int? index() => tester
+          .widget<MLazyIndexedStack>(find.byType(MLazyIndexedStack))
+          .index;
+      await tester.tap(tab(LucideIcons.circleUser).first);
+      await tester.pumpAndSettle();
+      expect(index(), 2);
+      await tester.tap(tab(LucideIcons.bookText).first);
+      await tester.pumpAndSettle();
+      expect(index(), 0);
+      await tester.tap(find.byTooltip(l10n.diary.allCategories));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(MSidePanel),
+          matching: find.byType(CategoryDrawer),
+        ),
+        findsOneWidget,
+      );
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.windows,
+    }),
+  );
 
   testWidgets('all diaries title does not query category counts', (
     tester,
