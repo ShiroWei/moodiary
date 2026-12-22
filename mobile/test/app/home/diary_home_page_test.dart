@@ -109,6 +109,8 @@ class _Tags extends Fake implements TagRepository {
 
 class _Backend extends Fake implements IRemoteSyncBackend {
   @override
+  Future<List<String>> listObjects() async => [];
+  @override
   Future<bool> isReady() async => true;
 
   @override
@@ -213,6 +215,10 @@ Future<void> _pumpHome(
 );
 
 void main() {
+  setUp(() {
+    SecureKVStore.installForTesting(MemorySecureKVStorage());
+    addTearDown(SecureKVStore.resetForTesting);
+  });
   testWidgets(
     'root shell switches tabs and opens the category panel',
     (tester) async {
