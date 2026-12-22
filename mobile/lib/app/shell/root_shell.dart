@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moodiary_assistant/moodiary_assistant.dart'
     show AssistantSessionListPage;
@@ -15,18 +16,18 @@ import 'mood_upgrade_notice.dart';
 
 enum _ShellTab { diary, assistant, me }
 
-MGlassNavDestination _navDestination(BuildContext context, _ShellTab tab) {
+MNavDestination _navDestination(BuildContext context, _ShellTab tab) {
   final l10n = context.l10n;
   return switch (tab) {
-    .diary => MGlassNavDestination(
+    .diary => MNavDestination(
       icon: const Icon(LucideIcons.bookText),
       label: l10n.app.homeNavigatorDiary,
     ),
-    .assistant => MGlassNavDestination(
+    .assistant => MNavDestination(
       icon: const Icon(LucideIcons.astroid),
       label: l10n.app.homeNavigatorAssistant,
     ),
-    .me => MGlassNavDestination(
+    .me => MNavDestination(
       icon: const Icon(LucideIcons.circleUser),
       label: l10n.app.homeNavigatorMe,
     ),
@@ -101,20 +102,48 @@ class _MobileRootShellState extends ConsumerState<MobileRootShell> {
         : const [_ShellTab.diary, _ShellTab.me];
     if (!enabled && _tab == .assistant) _tab = .diary;
     final drawerUsable = _tab == .diary && !selecting;
+    final useRail = defaultTargetPlatform == TargetPlatform.windows;
+    final selectedIndex = tabs.indexOf(_tab);
+    void selectTab(int index) => setState(() => _tab = tabs[index]);
+    final destinations = [
+      for (final tab in tabs) _navDestination(context, tab),
+    ];
+    final action = _navAction(context);
+    final pages = MLazyIndexedStack(index: _tab.index, children: _pages);
     return MScaffold(
       key: _scaffoldKey,
       avoidKeyboard: _tab == .assistant,
-      extendBody: true,
+      extendBody: !useRail,
       startPanel: drawerUsable
           ? const MSidePanel(child: CategoryDrawer())
           : null,
-      body: MLazyIndexedStack(index: _tab.index, children: _pages),
-      bottomBar: MGlassNavBar(
-        selectedIndex: tabs.indexOf(_tab),
-        onDestinationSelected: (index) => setState(() => _tab = tabs[index]),
-        destinations: [for (final tab in tabs) _navDestination(context, tab)],
-        action: _navAction(context),
-      ),
+      body: useRail
+          ? Row(
+              children: [
+                MNavRail(
+                  selectedIndex: selectedIndex,
+                  onDestinationSelected: selectTab,
+                  destinations: destinations,
+                  newAction: action,
+                ),
+                Expanded(child: pages),
+              ],
+            )
+          : pages,
+      bottomBar: useRail
+          ? null
+          : MGlassNavBar(
+              selectedIndex: selectedIndex,
+              onDestinationSelected: selectTab,
+              destinations: [
+                for (final destination in destinations)
+                  MGlassNavDestination(
+                    icon: destination.icon,
+                    label: destination.label,
+                  ),
+              ],
+              action: action,
+            ),
     );
   }
 }
